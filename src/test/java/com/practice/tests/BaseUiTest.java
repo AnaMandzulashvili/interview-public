@@ -7,11 +7,12 @@ import org.testng.annotations.BeforeMethod;
 
 public class BaseUiTest {
 
-    protected Page page = BrowserManager.page();
+    protected Page page ;
 
     @BeforeMethod(alwaysRun = true)
     public void openBrowser() {
         BrowserManager.start();
+        page= BrowserManager.page();
     }
 
     @AfterMethod(alwaysRun = true)
