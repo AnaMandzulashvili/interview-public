@@ -32,8 +32,9 @@ public class JsonPlaceholderClient {
 
     /** All comments that belong to one post. */
     public Response getCommentsForPost(int postId) {
-        return given().spec(spec)
-                .when().get("/comments/" + postId);
+        return given().spec(spec).log().all().queryParam("postId",postId)
+                .when()
+                .get("/comments");
     }
 
     /** Todos of one user, filtered by status. */
