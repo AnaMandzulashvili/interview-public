@@ -25,7 +25,7 @@ dependencies {
 test {
     useTestNG {
         suites 'src/test/resources/testng.xml'
-        includeGroups 'smoke'
+
     }
 
     if (System.getProperty('headless') != null) {
