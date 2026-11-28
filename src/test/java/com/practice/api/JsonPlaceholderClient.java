@@ -26,7 +26,7 @@ public class JsonPlaceholderClient {
     /** GET /users/{id}: one user. */
     public Response getUser(int id) {
         return given().spec(spec)
-                .pathParam("id", id)
+                .pathParam("id", id).log().all()
                 .when().get("/users/{id}");
     }
 

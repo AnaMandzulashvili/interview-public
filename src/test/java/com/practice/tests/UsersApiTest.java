@@ -21,4 +21,11 @@ public class UsersApiTest {
         assertEquals(user.id, 1);
         assertEquals(user.username, "Bret");
     }
+
+    @Test(groups = {"api"})
+    public void getUserNegativeCase () {
+        client.getUser(999)
+                .then().log().all()
+                .statusCode(404);
+    }
 }
