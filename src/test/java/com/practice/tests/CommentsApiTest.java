@@ -14,6 +14,7 @@ public class CommentsApiTest {
     public void getCommentsForPostReturnsOnlyThatPostsComments() {
         Comment[] comments = client.getCommentsForPost(1)
                 .then()
+                .log().all()
                 .statusCode(200)
                 .extract()
                 .as(Comment[].class);
