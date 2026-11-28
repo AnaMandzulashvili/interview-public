@@ -13,14 +13,14 @@ public class TodosApiTest {
     @Test(groups = {"api", "smoke"})
     public void getCompletedTodosForUser() {
         Todo[] todos = client.getTodos(1, true)
-                .then()
+                .then().log().all()
                 .statusCode(200)
                 .extract()
                 .as(Todo[].class);
 
-        assertTrue(todos.length >= 0);
+        assertTrue(todos.length > 0);
         for (int i = 0; i < todos.length; i++) {
-            assertTrue(todos[i].completed || !todos[i].completed);
+            assertTrue(todos[i].completed);
         }
     }
 }

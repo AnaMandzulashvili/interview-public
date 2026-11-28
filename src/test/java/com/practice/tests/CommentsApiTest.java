@@ -14,6 +14,7 @@ public class CommentsApiTest {
     public void getCommentsForPostReturnsOnlyThatPostsComments() {
         Comment[] comments = client.getCommentsForPost(1)
                 .then()
+                .log().all()
                 .statusCode(200)
                 .extract()
                 .as(Comment[].class);
@@ -22,5 +23,18 @@ public class CommentsApiTest {
         for (int i = 0; i < comments.length; i++) {
             assertEquals(comments[i].postId, 1);
         }
+    }
+
+    @Test(groups = {"api"})
+    public void getCommentsForNegativeCase() {
+        Comment[] comments = client.getCommentsForPost(999)
+                .then()
+                .log().all()
+                .statusCode(200)
+                .extract()
+                .as(Comment[].class);
+
+        assertEquals(comments.length, 0);
+
     }
 }

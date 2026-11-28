@@ -16,8 +16,9 @@ public final class TextUtils {
      */
     public static int countVowels(String text) {
         int count = 0;
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
+        String s =text.toLowerCase();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
             if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
                 count++;
             }
@@ -38,7 +39,7 @@ public final class TextUtils {
         char best = text.charAt(0);
         for (int i = 1; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (counts.get(c) >= counts.get(best)) {
+            if (counts.get(c) > counts.get(best)) {
                 best = c;
             }
         }

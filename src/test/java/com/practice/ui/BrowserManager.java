@@ -5,6 +5,7 @@ import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.assertions.PlaywrightAssertions;
 import com.practice.config.Config;
 
 /**
@@ -25,6 +26,7 @@ public class BrowserManager {
         page.set(context.get().newPage());
         page.get().setDefaultTimeout(10000);
         page.get().setDefaultNavigationTimeout(30000);
+        PlaywrightAssertions.setDefaultAssertionTimeout(10000);
     }
 
     public static Page page() {

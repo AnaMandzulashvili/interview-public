@@ -30,11 +30,7 @@ public class DynamicLoadingPage {
     }
 
     public boolean isFinishTextVisible() {
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        finishText.waitFor(new Locator.WaitForOptions().setTimeout(10000));
         return finishText.isVisible();
     }
 

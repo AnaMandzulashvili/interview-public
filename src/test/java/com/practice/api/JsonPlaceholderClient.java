@@ -26,14 +26,15 @@ public class JsonPlaceholderClient {
     /** GET /users/{id}: one user. */
     public Response getUser(int id) {
         return given().spec(spec)
-                .pathParam("id", id)
+                .pathParam("id", id).log().all()
                 .when().get("/users/{id}");
     }
 
     /** All comments that belong to one post. */
     public Response getCommentsForPost(int postId) {
-        return given().spec(spec)
-                .when().get("/comments/" + postId);
+        return given().spec(spec).log().all().queryParam("postId",postId)
+                .when()
+                .get("/comments");
     }
 
     /** Todos of one user, filtered by status. */
